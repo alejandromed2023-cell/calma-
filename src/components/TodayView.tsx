@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Check, Lock, Plus, Shield, Timer, Unlock } from 'lucide-react';
 import type { CalmaState, MonitoredApp, TabId } from '../types';
@@ -27,12 +28,6 @@ interface TodayViewProps {
   onNavigate: (tab: TabId) => void;
 }
 
-const QUICK_SESSIONS = [
-  { minutes: 25, label: 'Enfoque 25 m' },
-  { minutes: 45, label: 'Sesión 45 m' },
-  { minutes: 90, label: 'Bloqueo 90 m' },
-];
-
 export function TodayView({
   state,
   activeSessionSecondsLeft,
@@ -44,37 +39,23 @@ export function TodayView({
   onToggleGoal,
   onNavigate,
 }: TodayViewProps) {
+  const [duration, setDuration] = useState(25);
   const totals = calculateTodayTotals(state.apps, state.preferences.globalDailyGoalMinutes);
   const completedGoals = state.goals.filter((g) => g.completed).length;
 
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
-        <CrystalCard elevated className="relative overflow-hidden p-6 sm:p-8 lg:col-span-7">
-          <img
-            src="/src/assets/images/hero_obsidian_crystal_1797721794327.jpg"
-            alt=""
-            aria-hidden="true"
-            referrerPolicy="no-referrer"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-22 mix-blend-lighten"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#07090D]/88 via-[#07090D]/72 to-[#07090D]/85"
-          />
-
-          <div className="relative z-10 flex h-full flex-col justify-between gap-6">
+        <CrystalCard elevated className="calma-hero relative overflow-hidden p-4 sm:p-8 lg:col-span-7">
+          <div className="relative z-10 flex flex-col justify-between gap-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div className="min-w-0 flex-1">
-                <p className="text-xs text-[#95A3B8]">
-                  Hoy · Racha de {state.streakDays} {state.streakDays === 1 ? 'día' : 'días'} ·{' '}
-                  {totals.lockedCount === 1 ? '1 app bloqueada' : `${totals.lockedCount} apps bloqueadas`}
-                </p>
-                <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#F3F7FD] sm:text-3xl">
-                  Hola, {state.preferences.displayName}
+                <p className="text-xs font-bold tracking-widest text-teal-200">HOY · REGISTRO MANUAL</p>
+                <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white">
+                  {activeSessionSecondsLeft === null ? 'Tu tiempo, a tu ritmo' : 'Una cosa a la vez'}
                 </h1>
-                <p className="mt-1.5 max-w-md text-sm leading-relaxed text-[#A7B4C7]">
-                  Has recuperado {formatMinutes(totals.reclaimed)} frente a tu promedio habitual. Mantén el ritmo hasta cerrar el día.
+                <p className="mt-2 text-sm text-slate-300">
+                  {formatMinutes(totals.totalUsed)} registrados de {formatMinutes(totals.effectiveBudget)} hoy.
                 </p>
               </div>
               <div className="shrink-0">
@@ -87,17 +68,18 @@ export function TodayView({
                 usedMinutes={totals.totalUsed}
                 budgetMinutes={totals.effectiveBudget}
                 activeSessionSecondsLeft={activeSessionSecondsLeft}
+                durationMinutes={state.focusSession?.durationMinutes}
                 activeSessionLabel={state.focusSession?.label}
               />
 
               <div className="flex w-full flex-col gap-3 sm:max-w-[230px]">
                 <p className="text-xs font-medium text-[#A3B1C5]">
-                  {activeSessionSecondsLeft !== null ? 'Sesión en curso' : 'Bloqueo rápido de scrolling'}
+                  {activeSessionSecondsLeft !== null ? 'Sesión en curso' : 'Duración en minutos'}
                 </p>
                 {activeSessionSecondsLeft !== null ? (
                   <div className="space-y-3">
                     <p className="text-xs leading-relaxed text-[#8E9CB2]">
-                      Todas tus apps configuradas permanecen protegidas mientras el contador siga activo.
+                      Fin previsto a las {new Date(state.focusSession!.endsAtMs).toLocaleTimeString('es-ES', {hour:'2-digit', minute:'2-digit'})}.
                     </p>
                     <CrystalButton
                       variant="danger"
@@ -110,30 +92,28 @@ export function TodayView({
                     </CrystalButton>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 gap-2">
-                    {QUICK_SESSIONS.map((session) => (
-                      <CrystalButton
-                        key={session.minutes}
-                        variant="crystal"
-                        size="md"
-                        className={`w-full justify-between ${
-                          session.minutes === 45 ? 'border-white/[0.24] bg-white/[0.11] text-[#F5F8FD]' : ''
-                        }`}
-                        onClick={() => onStartFocus(session.minutes, session.label)}
-                        haptics={state.preferences.hapticsEnabled}
-                      >
-                        <span className="inline-flex items-center gap-2">
-                          <Timer className="h-4 w-4 text-[#B8CAE0]" />
-                          {session.label}
-                        </span>
-                        <span className="font-mono text-xs text-[#9FB2C9]">+{session.minutes} XP</span>
-                      </CrystalButton>
-                    ))}
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-4 gap-1">
+                      {[15,25,45,90].map(value => (
+                        <button key={value} aria-pressed={duration === value} aria-label={value + ' minutos'}
+                          onClick={() => setDuration(value)}
+                          className="min-h-11 rounded-full bg-white/10 font-medium aria-pressed:bg-teal-200 aria-pressed:text-slate-950">
+                          {value}
+                        </button>
+                      ))}
+                    </div>
+                    <input type="range" min="15" max="180" step="5" aria-label="Minutos de enfoque"
+                      className="w-full accent-teal-200" value={duration} onChange={e => setDuration(Number(e.target.value))} />
+                    <button className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-teal-200 font-semibold text-slate-950 transition-transform active:scale-95"
+                      onClick={() => onStartFocus(duration, 'Enfoque · ' + duration + ' min')}>
+                      <Timer size={18}/> Empezar · {duration} min
+                    </button>
                   </div>
                 )}
               </div>
             </div>
           </div>
+          <p className="mt-4 text-xs leading-relaxed text-slate-300">El temporizador web no bloquea otras apps. Para bloquearlas en iPhone necesitas la app nativa de Calma.</p>
         </CrystalCard>
 
         <CrystalCard delay={0.08} className="flex flex-col justify-between p-6 lg:col-span-5">

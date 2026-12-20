@@ -238,7 +238,7 @@ export default function App() {
       },
     }));
     triggerHaptic(state.preferences.hapticsEnabled, [14, 24, 14]);
-    showToast(`${label} iniciado. Tus apps quedan protegidas.`);
+    showToast(`${label} iniciado.`);
   };
 
   const handleRequestStopFocus = () => {

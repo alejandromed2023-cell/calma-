@@ -148,3 +148,13 @@
     color: #0B0F16 !important;
   }
 }
+
+.calma-hero {
+  background: radial-gradient(ellipse at 18% 44%, #226e683d, transparent 62%),
+              radial-gradient(ellipse at 100% 100%, #52419d40, transparent 58%), #0c151e;
+  border-color: #9af9df33;
+}
+.calma-hero :focus-visible { outline: 2px solid #96ffdf; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .calma-hero * { transition: none !important; animation: none !important; }
+}

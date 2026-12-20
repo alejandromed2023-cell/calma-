@@ -6,6 +6,7 @@ interface FocusRingProps {
   usedMinutes: number;
   budgetMinutes: number;
   activeSessionSecondsLeft: number | null;
+  durationMinutes?: number;
   activeSessionLabel?: string;
 }
 
@@ -13,15 +14,17 @@ export function FocusRing({
   usedMinutes,
   budgetMinutes,
   activeSessionSecondsLeft,
+  durationMinutes = 25,
   activeSessionLabel,
 }: FocusRingProps) {
   const size = 248;
   const stroke = 10;
   const radius = (size - stroke * 2 - 20) / 2;
   const circumference = 2 * Math.PI * radius;
-  const ratio = Math.min(1, Math.max(0, usedMinutes / Math.max(1, budgetMinutes)));
-  const isWarning = ratio >= 0.85;
-  const isOver = usedMinutes >= budgetMinutes;
+  const running = activeSessionSecondsLeft !== null;
+  const ratio = running ? Math.min(1, activeSessionSecondsLeft / Math.max(1, durationMinutes * 60)) : Math.min(1, Math.max(0, usedMinutes / Math.max(1, budgetMinutes)));
+  const isWarning = !running && ratio >= 0.85;
+  const isOver = !running && usedMinutes >= budgetMinutes;
   const dashOffset = circumference * (1 - ratio);
 
   const ticks = Array.from({ length: 36 }, (_, i) => {
@@ -55,13 +58,13 @@ export function FocusRing({
         viewBox={`0 0 ${size} ${size}`}
         className="overflow-visible"
         role="img"
-        aria-label={`Uso diario: ${usedMinutes} de ${budgetMinutes} minutos`}
+        aria-label={running ? formatClock(activeSessionSecondsLeft) + " restantes" : `Uso diario: ${usedMinutes} de ${budgetMinutes} minutos`}
       >
         <defs>
           <linearGradient id="calmaRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor={isOver ? '#F0C885' : '#F4F7FC'} />
+            <stop offset="0%" stopColor={isOver ? '#F0C885' : '#91FFE0'} />
             <stop offset="55%" stopColor={strokeColor} />
-            <stop offset="100%" stopColor={isOver ? '#A67A39' : '#7DA2C8'} />
+            <stop offset="100%" stopColor={isOver ? '#A67A39' : '#8D91FF'} />
           </linearGradient>
         </defs>
 
