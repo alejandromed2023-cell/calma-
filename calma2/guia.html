@@ -1,0 +1,84 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Calma 2 · Guía de iPhone</title><link rel="stylesheet" href="style.css"><body><main>
+<header><strong>Calma 2</strong><a href="./">Volver a la app ↗</a></header>
+<h1>Configura tu iPhone</h1>
+<p>Sin Mac ni suscripciones. Para empezar rápido usa Tiempo de uso. Para sesiones a medida prepara los dos atajos y una automatización. Los nombres de las acciones pueden cambiar según el idioma y la versión de iOS.</p>
+<article><h2>01 · El bloqueo de iOS</h2>
+<ol><li>En Ajustes → Tiempo de uso, activa Actividad de apps y sitios web si aún no está activa.</li>
+<li>En Límites de uso de apps → Añadir límite, despliega Redes sociales y selecciona una sola app. Pulsa Siguiente, fija por ejemplo 20 minutos al día y activa Bloquear al finalizar el límite si aparece. Repite por separado si quieres 20 minutos para cada una.</li>
+<li>Para hacerlo más firme, usa Bloquear ajustes de Tiempo de uso y establece un código distinto al del teléfono. Guarda la recuperación. Si la cuenta está gestionada en Familia, pide al organizador que lo configure.</li>
+<li>Para dormir, en Tiempo de inactividad → Programado, elige 22:30–07:30 y activa el bloqueo durante la inactividad. Revisa Siempre permitido y conserva comunicación, transporte y otras apps necesarias.</li></ol>
+<p>Esto puede interrumpir una app ya abierta. Los pases de Calma no anulan los límites de Apple. Si solo quieres limitar algunas apps de noche, ten en cuenta que Tiempo de inactividad afecta a todas salvo las permitidas.</p></article>
+<article><h2>02 · Antes de crear los atajos</h2>
+<p>Abre Calma en Safari normal, inicia sesión si te lo pide y guarda la dirección en Favoritos. Usa el mismo perfil de Safari como navegador predeterminado para todas las pruebas. Un icono que abre como app web puede tener almacenamiento independiente. No mezcles ambos modos.</p>
+<p>En Archivos → Explorar → En mi iPhone, crea la carpeta <code>Calma</code>. Si no se puede seleccionar desde Atajos, usa iCloud Drive → Shortcuts → Calma y conserva la descarga. Selecciona la misma carpeta siempre. El archivo solo contiene horas y fechas.</p></article>
+<article><h2>03 · Atajo «Calma Guardar»</h2>
+<p>Recibe cuatro líneas de texto de la web. No tienes que escribirlas ni usar el portapapeles.</p>
+<ol><li>Atajos → Atajos → + → Renombrar. Pon exactamente <code>Calma Guardar</code>.</li>
+<li>Añade <b>Texto</b>. Toca dentro, abre la barra de variables sobre el teclado y elige <b>Entrada del atajo</b>. Debe verse como una ficha, nunca como texto escrito. Si no aparece, activa Mostrar en hoja para compartir en los detalles del atajo para mostrar la entrada y acepta texto.</li>
+<li>Añade <b>Definir nombre</b> o Establecer nombre. Entrada = Texto del paso anterior. Nombre = <code>estado.txt</code> con una sola extensión.</li>
+<li>Añade <b>Guardar archivo</b> con el resultado renombrado. Despliega opciones, desactiva Preguntar dónde guardar, selecciona Calma y activa Sobrescribir si existe. Si la acción ofrece una ruta secundaria en lugar del nombre, indica estado.txt una sola vez.</li>
+<li>Opcionalmente añade Mostrar notificación con «Calma actualizada». Guarda el atajo.</li>
+<li>Vuelve a Calma, sin iniciar sesión de enfoque todavía. Activa <b>Enlace con Atajos</b>, permite abrir Atajos y concede acceso a esa carpeta. Verifica en Archivos que existe estado.txt con cuatro líneas, todas a cero. Si no aparece, usa Enviar estado al iPhone. No ejecutes este atajo a mano sin entrada.</li></ol>
+<p>Cada inicio, pase, cancelación o cambio de horario requiere completar el envío. El contador de la web no demuestra que Atajos haya escrito el archivo. Si lo cancelas, reenvía. No edites la sesión en otra pestaña mientras se guarda.</p></article>
+<article><h2>04 · Atajo «Calma Comprobar»</h2>
+<p>Crea otro atajo. Empieza por las dos primeras líneas si solo quieres sesiones. Las dos restantes añaden la noche.</p>
+<ol><li>Añade <b>Obtener archivo de la carpeta</b>. Selecciona Calma e indica <code>estado.txt</code>. Añade <b>Obtener texto de la entrada</b> y después <b>Dividir texto</b> por Nuevas líneas. Con <b>Definir variable</b> guarda el resultado como <b>Lista</b>.</li>
+<li>Añade <b>Obtener elemento de la lista</b> → Elemento en índice → 1, usando la variable Lista. Añade <b>Obtener números de la entrada</b> y después <b>Obtener elemento de la lista → Primer elemento</b> de esos números. Define la variable <b>Fin</b>. Repite el bloque con índice 2 para <b>Pase</b>, 3 para <b>Desde</b> y 4 para <b>Hasta</b>. En cada índice vuelve a seleccionar la Lista original. Si un Si solo ofrece «tiene valor», toca la ficha y elige tipo Número.</li>
+<li>Añade <b>Fecha actual</b> y <b>Formatear fecha</b>. Formato personalizado <code>yyyyMMddHHmmss</code>, exactamente así, sin espacios. Usa calendario gregoriano y reloj de 24 horas. Convierte el resultado a número igual que antes y define <b>Ahora</b>. Debe tener 14 dígitos. Repite desde la Fecha actual con formato <code>HHmm</code> y define <b>Hora</b>. Las 07:30 se convierten en 730.</li>
+<li>Añade <b>Número</b> con 0 y <b>Definir variable</b> llamada <b>Bloquear</b>. Monta estos bloques con la acción <b>Si</b>. Para asignar 1 usa Número → 1 seguido de Definir variable → Bloquear. La segunda comparación de cada Si debe usar una variable, no una palabra escrita. Mantén pulsado el campo del valor para seleccionarla. Deja vacías las ramas Si no.</li></ol>
+<pre><code>Si Fin es mayor que Ahora
+  Si Pase es menor o igual que Ahora
+    Bloquear = 1
+  Fin de Si
+Fin de Si
+
+Si Desde es mayor que 0
+  Si Hora es mayor o igual que Desde
+    Bloquear = 1
+  Fin de Si
+  Si Hora es menor que Hasta
+    Bloquear = 1
+  Fin de Si
+Fin de Si
+
+Si Bloquear es 1
+  Ir a la pantalla de inicio
+  Vibrar dispositivo (opcional)
+  URL (pega la de abajo)
+  Abrir URL
+Fin de Si</code></pre>
+<p>Si no ves «mayor o igual», usa dos condiciones unidas por «cualquiera» con mayor e igual. Para Pase también puedes usar Si Pase es mayor que Ahora y colocar la asignación en Si no.</p>
+<p>Dirección para la acción URL, con el fragmento final. No es Obtener contenido de URL.</p>
+<code id="target"></code><button onclick="navigator.clipboard.writeText(document.getElementById('target').textContent).then(()=>this.textContent='Copiada')">Copiar URL de intento</button>
+<script>document.getElementById('target').textContent=new URL('./#intento',location.href).href</script>
+<p>El envío a Inicio ocurre antes de abrir la web. Sin internet la comprobación sigue funcionando si el archivo es local, pero la página podría no cargar y el intento no se registrará. Si solo quieres salir a Inicio, omite URL y Abrir URL. No tendrás estadísticas de intentos.</p></article>
+<article><h2>05 · Automatizar la apertura</h2>
+<ol><li>Atajos → Automatización → + → App. Toca Seleccionar y marca Instagram, TikTok, YouTube o las que elijas. Deja fuera Safari, Atajos, Archivos, Ajustes y cualquier app esencial.</li>
+<li>Marca solo <b>Se abre</b> y <b>Ejecutar inmediatamente</b>. Si aparece Preguntar antes de ejecutar, desactívalo. Pulsa Siguiente y elige Calma Comprobar. Si no sale, crea una automatización vacía y añade Ejecutar atajo → Calma Comprobar.</li>
+<li>Guarda. Puedes cambiar las apps desde esta automatización. No necesitas una por app. No selecciones Calma Guardar aquí.</li></ol></article>
+<article><h2>06 · Prueba de cinco minutos</h2>
+<ol><li>Sin horario ni sesión, abre una app elegida. Debe quedarse abierta. Si hay un error de permisos ejecuta Calma Comprobar manualmente una vez y acepta el acceso.</li>
+<li>En Safari mueve el selector a 5 min, deja estricto apagado e inicia. Acepta el envío. El primer valor del archivo debe ser la fecha de fin y el segundo 0. Abre Instagram. Debes volver a Inicio y luego a Calma. Autoriza abrir la URL si te lo pide.</li>
+<li>Pide un pase, resuelve la operación, memoriza los dígitos y elige 5 min. Confirma la escritura. Abre Instagram de nuevo. El pase nunca alarga la sesión. Prueba después una sesión de 15 min con pase de 5 y vuelve a abrir la app al caducar.</li>
+<li>Activa el horario nocturno, guarda y verifica las líneas 3 y 4. La noche tiene prioridad sobre los pases. Para probar estricto usa una sesión corta sin horario. No debe ofrecer salida ni retos.</li></ol>
+<p>Atajos comprueba al entrar, no mientras haces scroll. La app puede verse un instante. Si permaneces dentro tras caducar un pase no te expulsa. El modo estricto es voluntario. No puede impedir que desactives la automatización. El bloqueo afecta a la app entera, incluidos mensajes.</p></article>
+<article><h2>07 · Diagnóstico y retirada</h2>
+<p><b>No te devuelve.</b> Abre estado.txt, comprueba los cuatro valores y que no existan copias numeradas. Añade Vista rápida después de Lista o de Ahora para comprobar el formato. Confirma Se abre y Ejecutar inmediatamente. Si cambias de zona horaria o de hora de verano, reenvía el estado.</p>
+<p><b>Vuelve siempre.</b> Comprueba el horario, reenvía el estado desde el perfil original y elimina Safari de la automatización. Si dos dispositivos comparten iCloud, usa carpetas diferentes. Los intentos son aproximados y se guardan los últimos 3000 y 1500 sesiones.</p>
+<p><b>Quitar todo.</b> Desactiva primero la automatización de apertura, elimina los dos atajos y la carpeta. En Ajustes → Tiempo de uso ajusta aparte los límites que hayas creado. Para borrar el historial local elimina los datos de este sitio en Safari.</p></article>
+<article id="cloud"><h2>08 · Copia opcional en Firebase</h2>
+<p>No hace falta para bloquear. Utiliza un proyecto nuevo en el plan gratuito Spark sin activar facturación. No reemplaces las reglas de tu proyecto antiguo. Esta versión usa Realtime Database, separada del Firestore anterior.</p>
+<ol><li>En <a href="https://console.firebase.google.com/">Firebase Console</a> crea un proyecto dedicado. Registra una app web y copia apiKey. En Authentication habilita Correo electrónico/contraseña y añade un usuario exclusivo. Copia su UID.</li>
+<li>Crea Realtime Database en modo bloqueado. En Reglas pega lo siguiente reemplazando TU_UID por ese identificador y publica solo en esta base nueva.</li></ol>
+<pre><code>{
+ "rules": {
+  "calma2": {
+   "$uid": {
+    ".read": "auth != null &amp;&amp; auth.uid === $uid &amp;&amp; $uid === 'TU_UID'",
+    ".write": "auth != null &amp;&amp; auth.uid === $uid &amp;&amp; $uid === 'TU_UID'"
+   }
+  }
+ }
+}</code></pre>
+<p>En Calma → Ajustes pega la URL HTTPS raíz de la base sin .json, la clave web y el correo y contraseña de ese usuario. Nunca uses la contraseña de Google ni una clave de servicio. Subir reemplaza la copia remota. Restaurar sustituye el historial local. No hay fusión automática. Los premios se recalculan con las sesiones. Para borrar la copia elimina calma2/TU_UID desde la consola.</p></article>
+<a href="./">Abrir Calma 2 →</a></main></body></html>
