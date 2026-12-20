@@ -1,0 +1,6 @@
+{
+  "name": "Calma",
+  "description": "Control consciente del tiempo en pantalla, límites diarios, retos de desbloqueo, recompensas e informes semanales para iPhone y Android.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

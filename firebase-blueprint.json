@@ -1,0 +1,363 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user workspace settings, streak, points, and preferences for Calma.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "globalDailyGoalMinutes": {
+          "type": "number"
+        },
+        "hourlyValueEur": {
+          "type": "number"
+        },
+        "defaultPenaltyEur": {
+          "type": "number"
+        },
+        "defaultChallengeDifficulty": {
+          "type": "string",
+          "enum": ["alta", "extrema", "maestro"]
+        },
+        "points": {
+          "type": "number"
+        },
+        "streakDays": {
+          "type": "number"
+        },
+        "totalReclaimedMinutes": {
+          "type": "number"
+        },
+        "totalSavedEur": {
+          "type": "number"
+        },
+        "hapticsEnabled": {
+          "type": "boolean"
+        },
+        "remindersEnabled": {
+          "type": "boolean"
+        },
+        "motionLevel": {
+          "type": "string",
+          "enum": ["full", "subtle"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "globalDailyGoalMinutes",
+        "hourlyValueEur",
+        "defaultPenaltyEur",
+        "defaultChallengeDifficulty",
+        "points",
+        "streakDays",
+        "totalReclaimedMinutes",
+        "totalSavedEur",
+        "hapticsEnabled",
+        "remindersEnabled",
+        "motionLevel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MonitoredApp": {
+      "title": "MonitoredApp",
+      "description": "Configuration and daily usage counter for a monitored scrolling app.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "category": {
+          "type": "string",
+          "enum": ["social", "video", "noticias", "juegos", "otro"]
+        },
+        "iconKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dailyLimitMinutes": {
+          "type": "number"
+        },
+        "usedMinutesToday": {
+          "type": "number"
+        },
+        "baselineMinutes": {
+          "type": "number"
+        },
+        "strictness": {
+          "type": "string",
+          "enum": ["flexible", "estricto", "boveda"]
+        },
+        "unlockMethod": {
+          "type": "string",
+          "enum": ["reto", "reto_o_fianza", "bloqueo_total"]
+        },
+        "scheduleEnabled": {
+          "type": "boolean"
+        },
+        "scheduleStart": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+        },
+        "scheduleEnd": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+        },
+        "penaltyAmountEur": {
+          "type": "number"
+        },
+        "isLocked": {
+          "type": "boolean"
+        },
+        "graceMinutesGranted": {
+          "type": "number"
+        },
+        "blockedAttemptsToday": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "category",
+        "iconKey",
+        "dailyLimitMinutes",
+        "usedMinutesToday",
+        "baselineMinutes",
+        "strictness",
+        "unlockMethod",
+        "scheduleEnabled",
+        "scheduleStart",
+        "scheduleEnd",
+        "penaltyAmountEur",
+        "isLocked",
+        "graceMinutesGranted",
+        "blockedAttemptsToday",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyStat": {
+      "title": "DailyStat",
+      "description": "Aggregated daily usage, reclaimed time, and discipline counters.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateKey": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "totalUsedMinutes": {
+          "type": "number"
+        },
+        "totalLimitMinutes": {
+          "type": "number"
+        },
+        "reclaimedMinutes": {
+          "type": "number"
+        },
+        "blockedAttempts": {
+          "type": "number"
+        },
+        "bypassedCount": {
+          "type": "number"
+        },
+        "xpEarned": {
+          "type": "number"
+        },
+        "goalMet": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "dateKey",
+        "totalUsedMinutes",
+        "totalLimitMinutes",
+        "reclaimedMinutes",
+        "blockedAttempts",
+        "bypassedCount",
+        "xpEarned",
+        "goalMet",
+        "updatedAt"
+      ]
+    },
+    "CustomReward": {
+      "title": "CustomReward",
+      "description": "User-defined real-life reward redeemable with earned Calma points.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "costPoints": {
+          "type": "number"
+        },
+        "redeemedCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "note",
+        "costPoints",
+        "redeemedCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ActivityEvent": {
+      "title": "ActivityEvent",
+      "description": "Immutable discipline ledger entry for rewards, focus sessions, and unlock events.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["reward_redeemed", "achievement_claimed", "challenge_passed", "penalty_bypass", "focus_completed", "goal_completed"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "appName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 48
+        },
+        "pointsDelta": {
+          "type": "number"
+        },
+        "penaltyAmountEur": {
+          "type": "number"
+        },
+        "durationMinutes": {
+          "type": "number"
+        },
+        "dateKey": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "kind",
+        "title",
+        "appName",
+        "pointsDelta",
+        "penaltyAmountEur",
+        "durationMinutes",
+        "dateKey",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private profile and preferences document owned strictly by userId."
+    },
+    "/users/{userId}/apps/{appId}": {
+      "schema": { "$ref": "#/entities/MonitoredApp" },
+      "description": "Monitored scrolling apps and their custom limits for userId."
+    },
+    "/users/{userId}/dailyStats/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyStat" },
+      "description": "Daily screen-time aggregates for weekly benefits reporting."
+    },
+    "/users/{userId}/rewards/{rewardId}": {
+      "schema": { "$ref": "#/entities/CustomReward" },
+      "description": "Personal reward catalog defined by userId."
+    },
+    "/users/{userId}/events/{eventId}": {
+      "schema": { "$ref": "#/entities/ActivityEvent" },
+      "description": "Immutable discipline and reward ledger events for userId."
+    }
+  }
+}
